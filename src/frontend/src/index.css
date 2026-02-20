@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        
+        /* Pizza-inspired color palette - Light mode */
+        --background: 0.98 0.01 60;
+        --foreground: 0.2 0.02 30;
+        --card: 1 0 0;
+        --card-foreground: 0.2 0.02 30;
+        --popover: 1 0 0;
+        --popover-foreground: 0.2 0.02 30;
+        
+        /* Primary: Rich tomato red */
+        --primary: 0.55 0.22 25;
+        --primary-foreground: 0.98 0.01 60;
+        
+        /* Secondary: Warm crust brown */
+        --secondary: 0.75 0.08 55;
+        --secondary-foreground: 0.2 0.02 30;
+        
+        /* Muted: Soft cream */
+        --muted: 0.95 0.02 65;
+        --muted-foreground: 0.5 0.03 40;
+        
+        /* Accent: Golden cheese */
+        --accent: 0.85 0.15 75;
+        --accent-foreground: 0.2 0.02 30;
+        
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        
+        --border: 0.9 0.02 60;
+        --input: 0.9 0.02 60;
+        --ring: 0.55 0.22 25;
+        
+        /* Pizza theme colors */
+        --pizza-sauce: 0.55 0.22 25;
+        --pizza-cheese: 0.85 0.15 75;
+        --pizza-crust: 0.65 0.12 50;
+        --pizza-light: 0.95 0.08 70;
+        
+        --chart-1: 0.646 0.222 41.116;
+        --chart-2: 0.6 0.118 184.704;
+        --chart-3: 0.398 0.07 227.392;
+        --chart-4: 0.828 0.189 84.429;
+        --chart-5: 0.769 0.188 70.08;
+    }
+
+    .dark {
+        --background: 0.18 0.02 30;
+        --foreground: 0.98 0.01 60;
+        --card: 0.22 0.02 35;
+        --card-foreground: 0.98 0.01 60;
+        --popover: 0.22 0.02 35;
+        --popover-foreground: 0.98 0.01 60;
+        
+        /* Primary: Bright tomato red */
+        --primary: 0.65 0.24 25;
+        --primary-foreground: 0.98 0.01 60;
+        
+        /* Secondary: Warm crust */
+        --secondary: 0.35 0.05 45;
+        --secondary-foreground: 0.98 0.01 60;
+        
+        /* Muted: Dark neutral */
+        --muted: 0.3 0.02 35;
+        --muted-foreground: 0.7 0.02 55;
+        
+        /* Accent: Golden cheese */
+        --accent: 0.75 0.18 70;
+        --accent-foreground: 0.2 0.02 30;
+        
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.98 0.01 60;
+        
+        --border: 0.3 0.02 35;
+        --input: 0.3 0.02 35;
+        --ring: 0.65 0.24 25;
+        
+        /* Pizza theme colors - dark mode adjusted */
+        --pizza-sauce: 0.65 0.24 25;
+        --pizza-cheese: 0.8 0.18 75;
+        --pizza-crust: 0.55 0.12 50;
+        --pizza-light: 0.9 0.08 70;
+        
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.696 0.17 162.48;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+    }
+}

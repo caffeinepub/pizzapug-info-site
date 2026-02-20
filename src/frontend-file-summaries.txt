@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component that renders the complete PizzaPug showcase website with Hero, About, MilestoneTracker, CallToAction, and Footer sections in a single-page layout.",
+  "frontend/src/components/Hero.tsx": "Hero section component featuring the PizzaPug logo, name, tagline, and hero banner background image with gradient overlays and animated elements.",
+  "frontend/src/components/Logo.tsx": "Logo component that displays the custom PizzaPug logo image (cartoon pug with pizza and PP letters on galaxy background) with decorative gradient glow effects and hover animations.",
+  "frontend/src/components/About.tsx": "About section component that describes PizzaPug as a YouTuber with feature cards highlighting gaming content, creativity, community focus, and regular uploads.",
+  "frontend/src/components/CallToAction.tsx": "Call-to-action section with prominent button linking directly to the PizzaLovesPugs-11 YouTube channel, featuring gradient background and animated elements.",
+  "frontend/src/components/Footer.tsx": "Footer component displaying copyright information, branding, and attribution link to caffeine.ai with UTM tracking parameters.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend integration including user creation, milestone completion, and milestone status checking with proper cache invalidation and BigInt values converted to strings for query keys.",
+  "frontend/src/index.css": "Global styles with pizza-inspired OKLCH color system (tomato red, golden cheese, warm crust) for both light and dark modes, custom typography, and base styling.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with pizza-themed color tokens, custom border radius values, enhanced shadows, Inter font family, and animation utilities.",
+  "frontend/src/components/MilestoneTracker.tsx": "Interactive milestone tracker component featuring \"Help Frankie Get His Golden Crust\" section with animated pizza-themed progress bar, Frankie running toward a pepperoni pizza goal, community engagement copy, and subscribe/newsletter action buttons that increment progress.",
+  "frontend/src/hooks/useMilestoneProgress.ts": "Custom React hook managing milestone progress state, user initialization, local storage persistence, and progress increment functions for subscribe and newsletter actions starting at 85%."
+}

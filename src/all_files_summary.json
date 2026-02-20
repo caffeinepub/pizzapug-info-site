@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor implementing a milestone tracking system with users, milestones (subscribe and newsletter), and progress tracking using Maps. Provides functions to add users, complete milestones, and check milestone completion status.",
+  "feature_evidence.json": "Feature evidence report documenting implemented features including YouTube channel link integration, milestone tracker section, progress bar visualization, community engagement copy, and progress tracking functionality with associated files and test IDs.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of all frontend files describing the PizzaPug showcase website components, hooks, styling, and configuration with pizza-themed design system.",
+  "frontend/index.css": "Tailwind CSS base styles defining CSS custom properties for light and dark themes using OKLCH color space with neutral grayscale values and chart colors.",
+  "frontend/index.html": "HTML entry point for the PizzaPug Info Site with root div and module script reference to main.tsx.",
+  "frontend/src/App.tsx": "Main React application component rendering the full page layout with Hero, About, MilestoneTracker, CallToAction sections in main content area, and Footer.",
+  "frontend/src/components/About.tsx": "About section component displaying PizzaPug description with four feature cards (Gaming, Creative Videos, Community, Fresh Content) using Lucide icons and a quote callout box.",
+  "frontend/src/components/CallToAction.tsx": "Call-to-action section with gradient background featuring a prominent button linking to the PizzaLovesPugs-11 YouTube channel and subscription reminder.",
+  "frontend/src/components/Footer.tsx": "Footer component displaying PizzaPug branding with YouTube icon, copyright notice, and attribution link to caffeine.ai with UTM tracking parameters.",
+  "frontend/src/components/Hero.tsx": "Hero section with gradient background, hero banner image overlay, Logo component, PizzaPug title, tagline, and animated 'Creating Epic Content Daily' badge.",
+  "frontend/src/components/Logo.tsx": "Logo component rendering the PizzaPug image (IMG_9616.jpeg) in a circular frame with gradient glow effect and hover animation.",
+  "frontend/src/components/MilestoneTracker.tsx": "React component displaying a progress tracker with animated visuals (running Frankie character, pizza goal) and action buttons for YouTube subscription and newsletter signup. Uses the useMilestoneProgress hook to manage progress state and milestone completion.",
+  "frontend/src/hooks/useActor.ts": "Custom React hook that creates and manages an ICP actor instance based on Internet Identity authentication state. Automatically recreates the actor when identity changes and invalidates dependent queries.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context and hooks for ICP login/logout functionality. Manages AuthClient lifecycle, identity persistence, and authentication status states.",
+  "frontend/src/hooks/useMilestoneProgress.ts": "Custom hook managing milestone progress state (starting at 85%), user initialization via localStorage, and progress incrementation (5% per action) when completing YouTube or newsletter milestones. Persists userId and progress locally.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query mutations and queries for backend interactions: adding users, completing milestones, and checking milestone completion status. All operations use the actor from useActor hook.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom pizza-themed color palette (sauce red, cheese gold, crust brown) defined using OKLCH color space. Includes light and dark mode variants with CSS custom properties.",
+  "frontend/src/main.tsx": "Application entry point that sets up React root with QueryClientProvider for React Query and InternetIdentityProvider for ICP authentication, then renders the App component.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom pizza colors, OKLCH color system integration, custom border radius values, and animation keyframes. Includes typography and container query plugins.",
+  "project_state.json": "Project state file tracking a PizzaPug YouTube channel website with interactive subscriber milestone tracking, gamification features, and community engagement elements. Contains architectural notes, feature definitions, requirements, and image specifications for a single-page site featuring Frankie the Pug as pizza critic."
+}
