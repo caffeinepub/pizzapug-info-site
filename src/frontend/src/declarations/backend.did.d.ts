@@ -15,7 +15,12 @@ export type UserId = bigint;
 export interface _SERVICE {
   'addUser' : ActorMethod<[string], UserId>,
   'checkMilestoneCompletion' : ActorMethod<[UserId, MilestoneId], boolean>,
+  'claimAdmin' : ActorMethod<[], undefined>,
   'completeMilestone' : ActorMethod<[UserId, MilestoneId], boolean>,
+  'getAdminPrincipal' : ActorMethod<[], [] | [Principal]>,
+  'getSubscriberCount' : ActorMethod<[], bigint>,
+  'subscribe' : ActorMethod<[], bigint>,
+  'updateSubscriberCount' : ActorMethod<[bigint], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

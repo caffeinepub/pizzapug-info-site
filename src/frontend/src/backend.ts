@@ -94,7 +94,12 @@ export type UserId = bigint;
 export interface backendInterface {
     addUser(name: string): Promise<UserId>;
     checkMilestoneCompletion(userId: UserId, milestoneId: MilestoneId): Promise<boolean>;
+    claimAdmin(): Promise<void>;
     completeMilestone(userId: UserId, milestoneId: MilestoneId): Promise<boolean>;
+    getAdminPrincipal(): Promise<Principal | null>;
+    getSubscriberCount(): Promise<bigint>;
+    subscribe(): Promise<bigint>;
+    updateSubscriberCount(newCount: bigint): Promise<void>;
 }
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
@@ -126,6 +131,20 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async claimAdmin(): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.claimAdmin();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.claimAdmin();
+            return result;
+        }
+    }
     async completeMilestone(arg0: UserId, arg1: MilestoneId): Promise<boolean> {
         if (this.processError) {
             try {
@@ -140,6 +159,65 @@ export class Backend implements backendInterface {
             return result;
         }
     }
+    async getAdminPrincipal(): Promise<Principal | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getAdminPrincipal();
+                return from_candid_opt_n1(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getAdminPrincipal();
+            return from_candid_opt_n1(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getSubscriberCount(): Promise<bigint> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getSubscriberCount();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getSubscriberCount();
+            return result;
+        }
+    }
+    async subscribe(): Promise<bigint> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.subscribe();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.subscribe();
+            return result;
+        }
+    }
+    async updateSubscriberCount(arg0: bigint): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.updateSubscriberCount(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.updateSubscriberCount(arg0);
+            return result;
+        }
+    }
+}
+function from_candid_opt_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [Principal]): Principal | null {
+    return value.length === 0 ? null : value[0];
 }
 export interface CreateActorOptions {
     agent?: Agent;

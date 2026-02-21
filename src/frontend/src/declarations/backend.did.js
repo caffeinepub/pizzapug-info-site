@@ -18,7 +18,12 @@ export const idlService = IDL.Service({
       [IDL.Bool],
       ['query'],
     ),
+  'claimAdmin' : IDL.Func([], [], []),
   'completeMilestone' : IDL.Func([UserId, MilestoneId], [IDL.Bool], []),
+  'getAdminPrincipal' : IDL.Func([], [IDL.Opt(IDL.Principal)], ['query']),
+  'getSubscriberCount' : IDL.Func([], [IDL.Nat], ['query']),
+  'subscribe' : IDL.Func([], [IDL.Nat], []),
+  'updateSubscriberCount' : IDL.Func([IDL.Nat], [], []),
 });
 
 export const idlInitArgs = [];
@@ -34,7 +39,12 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Bool],
         ['query'],
       ),
+    'claimAdmin' : IDL.Func([], [], []),
     'completeMilestone' : IDL.Func([UserId, MilestoneId], [IDL.Bool], []),
+    'getAdminPrincipal' : IDL.Func([], [IDL.Opt(IDL.Principal)], ['query']),
+    'getSubscriberCount' : IDL.Func([], [IDL.Nat], ['query']),
+    'subscribe' : IDL.Func([], [IDL.Nat], []),
+    'updateSubscriberCount' : IDL.Func([IDL.Nat], [], []),
   });
 };
 

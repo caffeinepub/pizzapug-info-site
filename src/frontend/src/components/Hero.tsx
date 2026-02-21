@@ -26,7 +26,7 @@ export default function Hero() {
           
           <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full border-2 border-white/30">
             <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-            <span className="text-white font-semibold text-sm md:text-base">Creating Epic Content Daily</span>
+            <span className="text-white font-semibold text-sm md:text-base">Creating Epic Content Weekly</span>
           </div>
         </div>
       </div>

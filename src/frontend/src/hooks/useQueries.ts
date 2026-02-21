@@ -44,3 +44,47 @@ export function useCheckMilestoneCompletion(userId: UserId | null, milestoneId: 
     enabled: !!actor && !isFetching && userId !== null,
   });
 }
+
+export function useGetSubscriberCount() {
+  const { actor, isFetching } = useActor();
+
+  return useQuery({
+    queryKey: ['subscriberCount'],
+    queryFn: async () => {
+      if (!actor) return BigInt(92);
+      return actor.getSubscriberCount();
+    },
+    enabled: !!actor && !isFetching,
+    refetchInterval: 5000, // Refetch every 5 seconds for real-time updates
+  });
+}
+
+export function useSubscribe() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async () => {
+      if (!actor) throw new Error('Actor not initialized');
+      return actor.subscribe();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['subscriberCount'] });
+    },
+  });
+}
+
+export function useUpdateSubscriberCount() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (newCount: bigint) => {
+      if (!actor) throw new Error('Actor not initialized');
+      return actor.updateSubscriberCount(newCount);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['subscriberCount'] });
+    },
+  });
+}

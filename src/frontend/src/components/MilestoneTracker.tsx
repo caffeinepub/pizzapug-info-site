@@ -1,10 +1,18 @@
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { Youtube, Mail } from 'lucide-react';
+import { Youtube, Mail, Loader2 } from 'lucide-react';
 import { useMilestoneProgress } from '../hooks/useMilestoneProgress';
 
 export default function MilestoneTracker() {
-  const { progress, handleSubscribe, handleNewsletter, isLoading } = useMilestoneProgress();
+  const { 
+    subscriberCount, 
+    subscriberGoal, 
+    progress, 
+    handleSubscribe, 
+    handleNewsletter, 
+    isLoading,
+    isLoadingCount 
+  } = useMilestoneProgress();
 
   return (
     <section className="py-16 md:py-24 bg-gradient-to-br from-background via-muted to-background relative overflow-hidden">
@@ -28,6 +36,28 @@ export default function MilestoneTracker() {
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-pizza-sauce/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
             
             <div className="relative">
+              {/* Subscriber Count Display */}
+              <div className="text-center mb-6">
+                <div className="inline-flex items-center gap-3 bg-gradient-to-r from-pizza-sauce/10 via-pizza-cheese/10 to-pizza-crust/10 px-8 py-4 rounded-full border-2 border-pizza-cheese/30">
+                  {isLoadingCount ? (
+                    <Loader2 className="w-5 h-5 animate-spin text-pizza-cheese" />
+                  ) : (
+                    <>
+                      <span className="text-3xl md:text-4xl font-black text-pizza-sauce">
+                        {subscriberCount}
+                      </span>
+                      <span className="text-xl md:text-2xl font-bold text-muted-foreground">/</span>
+                      <span className="text-2xl md:text-3xl font-bold text-foreground">
+                        {subscriberGoal}
+                      </span>
+                      <span className="text-lg md:text-xl font-semibold text-muted-foreground">
+                        Subscribers
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+
               {/* Progress visualization */}
               <div className="mb-8">
                 <div className="flex items-center justify-between mb-4">
@@ -64,7 +94,7 @@ export default function MilestoneTracker() {
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <span className="text-lg md:text-xl font-black text-white drop-shadow-lg">
-                      {progress}%
+                      {progress.toFixed(1)}%
                     </span>
                   </div>
                 </div>
@@ -75,9 +105,10 @@ export default function MilestoneTracker() {
                 <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                   Frankie the Pug is on a mission to become the internet's favorite pizza critic, 
                   but he can't do it without his pit crew! Jonathan is working hard behind the scenes 
-                  to capture every snout-twitch and crust-crunch, and we're currently{' '}
-                  <span className="font-bold text-pizza-sauce">{progress}%</span> of the way to our 
-                  next big subscriber milestone. When we hit the goal, Jonathan is letting Frankie do 
+                  to capture every snout-twitch and crust-crunch, and we're currently at{' '}
+                  <span className="font-bold text-pizza-sauce">{subscriberCount} subscribers</span> out of our{' '}
+                  <span className="font-bold text-pizza-cheese">{subscriberGoal} subscriber goal</span>. 
+                  When we hit the goal, Jonathan is letting Frankie do 
                   a live 'Unboxing' of a custom-made doggy deep dish! Join the Pizza Pug pack today 
                   and help a hungry pug fulfill his destiny.
                 </p>
@@ -98,7 +129,11 @@ export default function MilestoneTracker() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-3"
                   >
-                    <Youtube className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                    {isLoading ? (
+                      <Loader2 className="w-6 h-6 animate-spin" />
+                    ) : (
+                      <Youtube className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                    )}
                     Subscribe on YouTube
                   </a>
                 </Button>

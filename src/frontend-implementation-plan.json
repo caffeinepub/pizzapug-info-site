@@ -1,94 +1,22 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add interactive milestone tracker and YouTube channel link",
+  "title": "Auto-refresh subscriber count in admin panel",
   "requirements": [
     {
-      "id": "REQ-5",
-      "summary": "Add clickable YouTube channel link to CallToAction component",
+      "id": "REQ-1",
+      "summary": "Implement automatic polling in the Admin component to refresh the subscriber count every 5 seconds without requiring manual updates",
       "acceptanceCriteria": [
-        "The YouTube channel link https://m.youtube.com/@PizzaLovesPugs-11 is accessible from the call-to-action section",
-        "The link opens the PizzaLovesPugs-11 YouTube channel in a new tab"
+        "Admin panel displays current subscriber count that updates automatically every 5 seconds",
+        "Polling continues while the admin panel is visible",
+        "Polling stops when the admin panel is unmounted or user logs out",
+        "No manual refresh action is required from the user"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/CallToAction.tsx",
+          "path": "frontend/src/components/Admin.tsx",
           "operation": "modify",
-          "description": "Replace or complement existing YouTube search button with a direct link to https://m.youtube.com/@PizzaLovesPugs-11 that opens in a new tab with appropriate rel attributes for security"
-        }
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "summary": "Create 'Help Frankie Get His Golden Crust' section with interactive progress bar",
-      "acceptanceCriteria": [
-        "A new section with the heading 'Help Frankie Get His Golden Crust' is visible on the page",
-        "The section displays an interactive progress bar with pizza-themed visual styling",
-        "The progress bar shows current progress toward the next subscriber milestone"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/MilestoneTracker.tsx",
-          "operation": "create",
-          "description": "Create new component displaying the 'Help Frankie Get His Golden Crust' heading, pizza-themed progress bar showing milestone progress, community engagement copy, and subscribe/newsletter action buttons. The component should use the generated images at frontend/public/assets/generated/pepperoni-pizza-goal.dim_400x400.png and frontend/public/assets/generated/frankie-running.dim_200x200.png to visualize Frankie's progress toward the pepperoni pizza goal. Style using existing pizza-themed color tokens from Tailwind config"
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Import and add the MilestoneTracker component between the About and CallToAction sections to wire it into the page layout"
-        }
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "summary": "Implement visual 'Order a Slice' progress bar with pizza-themed styling",
-      "acceptanceCriteria": [
-        "The progress bar has pizza-themed visual design elements",
-        "The bar animates or visually represents progress toward a pepperoni pizza goal",
-        "The design fits the existing vibrant YouTube creator culture theme"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/MilestoneTracker.tsx",
-          "operation": "modify",
-          "description": "Enhance the progress bar with pizza-themed visual elements including gradient fills using pizza color tokens (tomato red, cheese gold, crust brown), animated transitions, and position the generated image frontend/public/assets/generated/frankie-running.dim_200x200.png to move along the progress bar toward the frontend/public/assets/generated/pepperoni-pizza-goal.dim_400x400.png goal image"
-        }
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "summary": "Display community engagement copy in milestone tracker section",
-      "acceptanceCriteria": [
-        "The exact copy provided is displayed in the milestone tracker section",
-        "The text highlights the dynamic between Frankie (the pug) and Jonathan (the producer)",
-        "The percentage (85%) is shown as part of the progress visualization"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/MilestoneTracker.tsx",
-          "operation": "modify",
-          "description": "Add the exact community engagement copy: 'Frankie the Pug is on a mission to become the internet's favorite pizza critic, but he can't do it without his pit crew! Jonathan is working hard behind the scenes to capture every snout-twitch and crust-crunch, and we're currently 85% of the way to our next big subscriber milestone. When we hit the goal, Jonathan is letting Frankie do a live 'Unboxing' of a custom-made doggy deep dish! Join the Pizza Pug pack today and help a hungry pug fulfill his destiny.' Display the 85% value prominently in the progress bar visualization"
-        }
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "summary": "Track and increment milestone progress on user engagement actions",
-      "acceptanceCriteria": [
-        "The system tracks user engagement actions (subscriptions or newsletter signups)",
-        "The progress bar updates dynamically when engagement actions occur",
-        "Progress data persists across sessions"
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/hooks/useMilestoneProgress.ts",
-          "operation": "create",
-          "description": "Create React hook that manages milestone progress state, provides functions to increment progress on subscription/newsletter signup actions, and integrates with backend using the backendInterface methods (completeMilestone) to persist progress. Initialize with 85% as the starting progress value"
-        },
-        {
-          "path": "frontend/src/components/MilestoneTracker.tsx",
-          "operation": "modify",
-          "description": "Integrate useMilestoneProgress hook to display dynamic progress percentage and wire subscribe/newsletter buttons to call progress increment function when clicked"
+          "description": "Add useEffect hook to implement polling mechanism that calls refetch on the subscriber count query every 5 seconds. Set up interval using setInterval when component mounts and clear it on unmount using cleanup function. Ensure polling respects the component's mounted state and authentication status. Preserve existing manual update form functionality and fixed top-right overlay positioning."
         }
       ]
     }

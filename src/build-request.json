@@ -1,115 +1,40 @@
 {
   "kind": "build_request",
-  "title": "Add interactive milestone tracker and YouTube channel link",
-  "projectName": "Pizza Pug",
+  "title": "Auto-refresh subscriber count in admin panel",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-5",
-      "text": "Add a clickable link to the YouTube channel https://m.youtube.com/@PizzaLovesPugs-11 in the CallToAction component, replacing or complementing the existing YouTube search functionality",
+      "id": "REQ-1",
+      "text": "Implement automatic polling in the Admin component to refresh the subscriber count every 5 seconds without requiring manual updates",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-latest"
+          "msg-user-latest"
         ],
         "quotes": [
-          "This is the link to the YouTube channel https://m.youtube.com/@PizzaLovesPugs-11"
+          "Its still not there how about just make it update by itself"
         ]
       },
       "acceptanceCriteria": [
-        "The YouTube channel link https://m.youtube.com/@PizzaLovesPugs-11 is accessible from the call-to-action section",
-        "The link opens the PizzaLovesPugs-11 YouTube channel in a new tab"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Create a new section titled 'Help Frankie Get His Golden Crust' that replaces or augments the current About section with an interactive progress bar showing subscriber milestone progress",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-latest"
-        ],
-        "quotes": [
-          "Create a section called \"Help Frankie Get His Golden Crust.\""
-        ]
-      },
-      "acceptanceCriteria": [
-        "A new section with the heading 'Help Frankie Get His Golden Crust' is visible on the page",
-        "The section displays an interactive progress bar with pizza-themed visual styling",
-        "The progress bar shows current progress toward the next subscriber milestone"
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "text": "Implement a visual progress bar styled as an 'Order a Slice' tracker that gamifies channel growth, showing Frankie the Pug's progress toward a giant pepperoni pizza goal",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-latest"
-        ],
-        "quotes": [
-          "you should add an Interactive \"Order a Slice\" Progress Bar",
-          "the progress bar moves Frankie closer to a giant pepperoni pizza"
-        ]
-      },
-      "acceptanceCriteria": [
-        "The progress bar has pizza-themed visual design elements",
-        "The bar animates or visually represents progress toward a pepperoni pizza goal",
-        "The design fits the existing vibrant YouTube creator culture theme"
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "text": "Display the community engagement copy in the milestone tracker section: 'Frankie the Pug is on a mission to become the internet's favorite pizza critic, but he can't do it without his pit crew! Jonathan is working hard behind the scenes to capture every snout-twitch and crust-crunch, and we're currently 85% of the way to our next big subscriber milestone. When we hit the goal, Jonathan is letting Frankie do a live 'Unboxing' of a custom-made doggy deep dish! Join the Pizza Pug pack today and help a hungry pug fulfill his destiny.'",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-latest"
-        ],
-        "quotes": [
-          "Frankie the Pug is on a mission to become the internet's favorite pizza critic, but he can't do it without his pit crew! Jonathan is working hard behind the scenes to capture every snout-twitch and crust-crunch, and we're currently 85% of the way to our next big subscriber milestone. When we hit the goal, Jonathan is letting Frankie do a live 'Unboxing' of a custom-made doggy deep dish! Join the Pizza Pug pack today and help a hungry pug fulfill his destiny."
-        ]
-      },
-      "acceptanceCriteria": [
-        "The exact copy provided is displayed in the milestone tracker section",
-        "The text highlights the dynamic between Frankie (the pug) and Jonathan (the producer)",
-        "The percentage (85%) is shown as part of the progress visualization"
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "text": "Implement functionality to track and increment the milestone progress when users subscribe to the channel or sign up for a newsletter",
-      "target": "both",
-      "source": {
-        "messageIds": [
-          "msg-latest"
-        ],
-        "quotes": [
-          "Every time a new person subscribes to the channel or signs up for your newsletter, the progress bar moves Frankie closer to a giant pepperoni pizza"
-        ]
-      },
-      "acceptanceCriteria": [
-        "The system tracks user engagement actions (subscriptions or newsletter signups)",
-        "The progress bar updates dynamically when engagement actions occur",
-        "Progress data persists across sessions"
+        "Admin panel displays current subscriber count that updates automatically every 5 seconds",
+        "Polling continues while the admin panel is visible",
+        "Polling stops when the admin panel is unmounted or user logs out",
+        "No manual refresh action is required from the user"
       ]
     }
   ],
   "constraints": [
-    "Maintain the existing pizza-themed color palette (tomato red, cheese gold, crust brown)",
-    "Keep the vibrant YouTube creator culture visual theme established in earlier features",
-    "Preserve the existing Logo component and CallToAction section structure"
+    "Do not modify the backend subscriber count logic",
+    "Maintain the existing Admin component's fixed top-right overlay positioning",
+    "Preserve the manual update form functionality alongside automatic updates"
   ],
   "nonGoals": [
-    "Integrating with external YouTube API for real-time subscriber counts",
-    "Implementing actual email newsletter service integration",
-    "Creating user authentication beyond the existing Internet Identity setup"
+    "Real-time WebSocket connections",
+    "Changing the admin panel layout or styling",
+    "Modifying backend API endpoints"
   ],
   "imageRequirements": {
-    "required": [
-      "Giant pepperoni pizza illustration with golden crust for milestone goal visualization (pepperoni-pizza-goal.dim_400x400.png)",
-      "Cartoon pug character (Frankie) running or moving toward pizza for progress bar animation (frankie-running.dim_200x200.png)"
-    ],
+    "required": [],
     "edits": []
   }
 }

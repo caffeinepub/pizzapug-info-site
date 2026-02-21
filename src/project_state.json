@@ -1,117 +1,31 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 7,
-  "summary": "Website showcasing PizzaPug (Frankie the Pug and Jonathan), a YouTube channel about a pug reviewing pizza, with interactive growth tracking and community engagement features",
-  "architectural_notes": [
-    "Single-page website focused on YouTuber profile",
-    "Interactive progress bar system for tracking subscriber milestones",
-    "Community engagement features with gamification elements",
-    "Channel features Frankie the Pug as the pizza critic and Jonathan as the producer"
+  "projectStateVersion": 3,
+  "summary": "New project",
+  "architectural_notes": [],
+  "known_issues": [
+    "Admin panel not appearing in top right corner as intended"
   ],
-  "known_issues": [],
-  "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Giant pepperoni pizza illustration with golden crust for milestone goal visualization (pepperoni-pizza-goal.dim_400x400.png)\n- Cartoon pug character (Frankie) running or moving toward pizza for progress bar animation (frankie-running.dim_200x200.png)",
+  "isFixRequest": true,
   "existing_features": [
     {
-      "id": "feature-create-a-landing-page-that-displays-information-about-pizzapug-a-youtuber-including-a-description-of-who-they-are-and-what-content-they-create",
-      "title": "Create a landing page that displays information about PizzaPug, a YouTuber, including a description of who they are and what content they create",
+      "id": "feature-implement-automatic-polling-in-the-admin-component-to-refresh-the-subscriber-count-every-5-seconds-without-requiring-manual-updates",
+      "title": "Implement automatic polling in the Admin component to refresh the subscriber count every 5 seconds without requiring manual updates",
       "reqIds": [
         "REQ-1"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-include-a-call-to-action-or-information-encouraging-visitors-to-search-for-pizzapug-on-youtube",
-      "title": "Include a call-to-action or information encouraging visitors to search for PizzaPug on YouTube",
-      "reqIds": [
-        "REQ-2"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-design-the-website-with-a-creative-vibrant-visual-theme-that-reflects-youtube-creator-culture-using-bold-colors-modern-typography-and-engaging-layout-patterns-that-feel-dynamic-and-content-creator-friendly",
-      "title": "Design the website with a creative, vibrant visual theme that reflects YouTube creator culture, using bold colors, modern typography, and engaging layout patterns that feel dynamic and content-creator friendly",
-      "reqIds": [
-        "REQ-3"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-replace-the-current-pizzapug-logo-throughout-the-website-with-the-user-provided-logo-image-showing-a-cartoon-pug-holding-pizza-with-red-and-blue-pp-letters-on-a-galaxy-background",
-      "title": "Replace the current PizzaPug logo throughout the website with the user-provided logo image showing a cartoon pug holding pizza with red and blue 'PP' letters on a galaxy background",
-      "reqIds": [
-        "REQ-4"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-add-a-clickable-link-to-the-youtube-channel-https-m-youtube-com-pizzalovespugs-11-in-the-calltoaction-component-replacing-or-complementing-the-existing-youtube-search-functionality",
-      "title": "Add a clickable link to the YouTube channel https://m.youtube.com/@PizzaLovesPugs-11 in the CallToAction component, replacing or complementing the existing YouTube search functionality",
-      "reqIds": [
-        "REQ-5"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-create-a-new-section-titled-help-frankie-get-his-golden-crust-that-replaces-or-augments-the-current-about-section-with-an-interactive-progress-bar-showing-subscriber-milestone-progress",
-      "title": "Create a new section titled 'Help Frankie Get His Golden Crust' that replaces or augments the current About section with an interactive progress bar showing subscriber milestone progress",
-      "reqIds": [
-        "REQ-6"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-implement-a-visual-progress-bar-styled-as-an-order-a-slice-tracker-that-gamifies-channel-growth-showing-frankie-the-pug-s-progress-toward-a-giant-pepperoni-pizza-goal",
-      "title": "Implement a visual progress bar styled as an 'Order a Slice' tracker that gamifies channel growth, showing Frankie the Pug's progress toward a giant pepperoni pizza goal",
-      "reqIds": [
-        "REQ-7"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-display-the-community-engagement-copy-in-the-milestone-tracker-section-frankie-the-pug-is-on-a-mission-to-become-the-internet-s-favorite-pizza-critic-but-he-can-t-do-it-without-his-pit-crew-jonathan-is-working-hard-behind-the-scenes-to-capture-every-snout-twitch-and-crust-crunch-and-we-re-currently-85-of-the-way-to-our-next-big-subscriber-milestone-when-we-hit-the-goal-jonathan-is-letting-frankie-do-a-live-unboxing-of-a-custom-made-doggy-deep-dish-join-the-pizza-pug-pack-today-and-help-a-hungry-pug-fulfill-his-destiny",
-      "title": "Display the community engagement copy in the milestone tracker section: 'Frankie the Pug is on a mission to become the internet's favorite pizza critic, but he can't do it without his pit crew! Jonathan is working hard behind the scenes to capture every snout-twitch and crust-crunch, and we're currently 85% of the way to our next big subscriber milestone. When we hit the goal, Jonathan is letting Frankie do a live 'Unboxing' of a custom-made doggy deep dish! Join the Pizza Pug pack today and help a hungry pug fulfill his destiny.'",
-      "reqIds": [
-        "REQ-8"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-implement-functionality-to-track-and-increment-the-milestone-progress-when-users-subscribe-to-the-channel-or-sign-up-for-a-newsletter",
-      "title": "Implement functionality to track and increment the milestone progress when users subscribe to the channel or sign up for a newsletter",
-      "reqIds": [
-        "REQ-9"
       ],
       "version": 1
     }
   ],
   "new_feature_requests": [
     {
-      "id": "AR-2",
-      "summary": "Add link to YouTube channel https://m.youtube.com/@PizzaLovesPugs-11",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-3",
-      "summary": "Create 'Help Frankie Get His Golden Crust' section with interactive progress bar tracking subscriber milestones",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-4",
-      "summary": "Add gamified milestone tracker showing progress toward subscriber goals with pizza-themed visual progress bar",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-5",
-      "summary": "Include community engagement copy about Frankie (the pug) and Jonathan (producer) with personality-driven messaging",
+      "id": "AR-1",
+      "summary": "Make admin panel update subscriber count automatically",
       "reqIds": [],
       "status": "pending"
     }
   ],
-  "projectName": "PizzaPug Info Site",
+  "projectName": "Auto-refresh subscriber count in admin panel",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

@@ -1,27 +1,23 @@
+import { useGetSubscriberCount, useSubscribe, useCompleteMilestone, useAddUser } from './useQueries';
 import { useState, useEffect } from 'react';
-import { useCompleteMilestone, useAddUser } from './useQueries';
 import type { UserId } from '../backend';
 
 const STORAGE_KEY = 'pizzapug_user_id';
-const STORAGE_PROGRESS_KEY = 'pizzapug_progress';
+const SUBSCRIBER_GOAL = 1000;
 
 export function useMilestoneProgress() {
   const [userId, setUserId] = useState<UserId | null>(null);
-  const [progress, setProgress] = useState(85); // Start at 85% as specified
   const [isInitialized, setIsInitialized] = useState(false);
 
   const addUserMutation = useAddUser();
+  const subscribeMutation = useSubscribe();
   const completeMilestoneMutation = useCompleteMilestone();
+  const { data: subscriberCount, isLoading: isLoadingCount, error } = useGetSubscriberCount();
 
   // Initialize user on mount
   useEffect(() => {
     const initUser = async () => {
       const storedUserId = localStorage.getItem(STORAGE_KEY);
-      const storedProgress = localStorage.getItem(STORAGE_PROGRESS_KEY);
-
-      if (storedProgress) {
-        setProgress(parseInt(storedProgress, 10));
-      }
 
       if (storedUserId) {
         setUserId(BigInt(storedUserId));
@@ -41,30 +37,36 @@ export function useMilestoneProgress() {
     initUser();
   }, []);
 
-  const incrementProgress = async (milestoneId: 1 | 2) => {
-    if (!userId) return;
-
+  const handleSubscribe = async () => {
     try {
-      // Complete milestone in backend
-      await completeMilestoneMutation.mutateAsync({ userId, milestoneId: BigInt(milestoneId) });
-
-      // Increment progress locally (each action adds 5%)
-      const newProgress = Math.min(progress + 5, 100);
-      setProgress(newProgress);
-      localStorage.setItem(STORAGE_PROGRESS_KEY, newProgress.toString());
+      await subscribeMutation.mutateAsync();
     } catch (error) {
-      console.error('Failed to complete milestone:', error);
+      console.error('Failed to subscribe:', error);
     }
   };
 
-  const handleSubscribe = () => incrementProgress(1);
-  const handleNewsletter = () => incrementProgress(2);
+  const handleNewsletter = async () => {
+    if (!userId) return;
+
+    try {
+      await completeMilestoneMutation.mutateAsync({ userId, milestoneId: BigInt(2) });
+    } catch (error) {
+      console.error('Failed to complete newsletter milestone:', error);
+    }
+  };
+
+  const currentCount = subscriberCount ? Number(subscriberCount) : 92;
+  const progress = Math.min((currentCount / SUBSCRIBER_GOAL) * 100, 100);
 
   return {
+    subscriberCount: currentCount,
+    subscriberGoal: SUBSCRIBER_GOAL,
     progress,
     handleSubscribe,
     handleNewsletter,
     isInitialized,
-    isLoading: completeMilestoneMutation.isPending,
+    isLoading: subscribeMutation.isPending || completeMilestoneMutation.isPending,
+    isLoadingCount,
+    error,
   };
 }

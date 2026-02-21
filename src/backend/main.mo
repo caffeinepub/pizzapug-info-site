@@ -1,6 +1,10 @@
 import Map "mo:core/Map";
 import Nat "mo:core/Nat";
+import Principal "mo:core/Principal";
 import Text "mo:core/Text";
+import Runtime "mo:core/Runtime";
+
+
 
 actor {
   type UserId = Nat;
@@ -15,6 +19,9 @@ actor {
   let users = Map.empty<UserId, Text>();
   let milestones = Map.empty<MilestoneId, Milestone>();
   let milestoneProgress = Map.empty<UserId, Map.Map<MilestoneId, Nat>>();
+
+  var currentAdmin : ?Principal = null;
+  var subscriberCount = 92;
 
   // Initialize milestones
   milestones.add(
@@ -35,6 +42,14 @@ actor {
   );
 
   var nextUserId = 1;
+
+  // Function to claim admin rights
+  public shared ({ caller }) func claimAdmin() : async () {
+    if (currentAdmin != null) {
+      Runtime.trap("Admin rights have already been claimed.");
+    };
+    currentAdmin := ?caller;
+  };
 
   public func addUser(name : Text) : async UserId {
     let userId = nextUserId;
@@ -79,5 +94,29 @@ actor {
         };
       };
     };
+  };
+
+  public func subscribe() : async Nat {
+    subscriberCount += 1;
+    subscriberCount;
+  };
+
+  public func updateSubscriberCount(newCount : Nat) : async () {
+    switch (currentAdmin) {
+      case (?_admin) {
+        subscriberCount := newCount;
+      };
+      case (null) {
+        Runtime.trap("Only an admin can update the subscriber count. ");
+      };
+    };
+  };
+
+  public query func getAdminPrincipal() : async ?Principal {
+    currentAdmin;
+  };
+
+  public query func getSubscriberCount() : async Nat {
+    subscriberCount;
   };
 };

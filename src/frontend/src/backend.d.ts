@@ -12,5 +12,10 @@ export type UserId = bigint;
 export interface backendInterface {
     addUser(name: string): Promise<UserId>;
     checkMilestoneCompletion(userId: UserId, milestoneId: MilestoneId): Promise<boolean>;
+    claimAdmin(): Promise<void>;
     completeMilestone(userId: UserId, milestoneId: MilestoneId): Promise<boolean>;
+    getAdminPrincipal(): Promise<Principal | null>;
+    getSubscriberCount(): Promise<bigint>;
+    subscribe(): Promise<bigint>;
+    updateSubscriberCount(newCount: bigint): Promise<void>;
 }
